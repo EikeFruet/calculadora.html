@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: #16213e;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      width: 340px;
+    }
+
+    h1 {
+      color: #e94560;
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 2px solid #0f3460;
+      border-radius: 10px;
+      background: #0f3460;
+      color: #fff;
+      font-size: 18px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border-color: #e94560;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #e94560;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #c73652;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #resultado {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 22px;
+      color: #fff;
+      background: #0f3460;
+      padding: 16px;
+      border-radius: 10px;
+      min-height: 56px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CALCULADORA</h1>
+    <input id="num1" type="number" placeholder="Número 1">
+    <select id="op">
+      <option>+</option>
+      <option>-</option>
+      <option>*</option>
+      <option>/</option>
+    </select>
+    <input id="num2" type="number" placeholder="Número 2">
+    <button onclick="calcular()">Calcular</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const a = parseFloat(document.getElementById("num1").value);
+      const op = document.getElementById("op").value;
+      const b = parseFloat(document.getElementById("num2").value);
+      let res;
+
+      if (isNaN(a) || isNaN(b)) {
+        res = "⚠️ Digite dois números!";
+      } else if (op === "+") res = a + b;
+      else if (op === "-") res = a - b;
+      else if (op === "*") res = a * b;
+      else res = b !== 0 ? a / b : "⚠️ Divisão por zero!";
+
+      document.getElementById("resultado").textContent =
+        typeof res === "number" ? "Resultado: " + res : res;
+    }
+  </script>
+</body>
+</html>
